@@ -1,4 +1,4 @@
-# OneDrive 清理工具
+﻿# OneDrive 清理工具
 
 [![Build](https://github.com/HhhhhhhS/OneDriveCleaner/actions/workflows/build.yml/badge.svg)](https://github.com/HhhhhhhS/OneDriveCleaner/actions/workflows/build.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -26,7 +26,7 @@
 
 ## 下载与使用
 
-1. 到 [Releases](https://github.com/HhhhhhhS/OneDriveCleaner/releases) 下载最新的 `OneDrive清理工具.exe`
+1. 到 [Releases](https://github.com/HhhhhhhS/OneDriveCleaner/releases) 下载最新的 `OneDriveCleaner.exe`
 2. 双击运行，在 UAC 提示中点「是」
 3. 点击「一键卸载并禁用」，等待日志显示「清理完成」
 
@@ -52,7 +52,7 @@ dotnet publish src/OneDriveCleaner/OneDriveCleaner.csproj `
   -o release
 ```
 
-发布后将 `release/OneDriveCleaner.exe` 重命名为 `OneDrive清理工具.exe` 即可。
+发布产物为 `release/OneDriveCleaner.exe`。
 
 ## 项目结构
 

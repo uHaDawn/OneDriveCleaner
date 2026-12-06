@@ -1,4 +1,4 @@
-name: Build
+﻿name: Build
 
 on:
   push:
@@ -30,12 +30,9 @@ jobs:
           -p:EnableCompressionInSingleFile=true
           -o release
 
-      - name: Rename executable
-        shell: pwsh
-        run: Rename-Item release/OneDriveCleaner.exe "OneDrive清理工具.exe"
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: OneDriveCleaner-win-x64
-          path: release/OneDrive清理工具.exe
+          path: release/OneDriveCleaner.exe
