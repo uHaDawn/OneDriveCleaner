@@ -1,49 +1,38 @@
-﻿# OneDrive 清理工具
+# OneDrive 清理工具
 
-[![Build](https://github.com/uHaDawn/OneDriveCleaner/actions/workflows/build.yml/badge.svg)](https://github.com/uHaDawn/OneDriveCleaner/actions/workflows/build.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-
-基于 [WPF-UI](https://github.com/lepoco/wpfui)（WinUI 3 风格）的 OneDrive 卸载工具。
-一键卸载 Microsoft OneDrive，并阻止其自动启动与自动重装；支持深色模式、Mica 云母背景与系统主题色跟随。
+基于 WPF-UI 的 OneDrive 卸载工具，采用 WinUI 3 风格界面，支持深色模式和 Mica 背景。
 
 ![界面预览](docs/preview.png)
 
 ## 功能
 
-- **一键卸载并禁用**：停止进程 → 卸载 OneDrive → 删除自动更新计划任务与服务 → 重启资源管理器释放外壳扩展 → 删除残留目录 → 清理注册表与侧栏入口 → 禁用系统安装器 → 设置组策略
-- **状态检测**：安装目录/版本、进程、自动更新任务、更新服务、系统安装器、自启动与侧栏、组策略、残留目录
-- **恢复 OneDrive**：需要二次确认，仅在主动要求时使用
-- **防止自动重装**：删除更新任务/服务、禁用 `OneDriveSetup.exe`
-- **运行日志**：实时彩色日志，记录每一步结果
-- **界面**：WPF-UI 4.x、Mica 云母背景、跟随系统深浅色与强调色、更纱黑体（缺失时自动回退）
-- **便携**：单文件 exe，自带 .NET 运行时，无需安装
+- 卸载 Microsoft OneDrive
+- 停止 OneDrive 进程，删除更新任务和更新服务
+- 禁用系统安装器 OneDriveSetup.exe，防止系统更新重装
+- 检测安装目录、版本、进程、任务、服务、组策略等状态
+- 支持恢复 OneDrive，需二次确认
+- 首次启动自动创建 onedrive-backup 备份目录
 
 ## 系统要求
 
-- Windows 10 / 11（x64）
-- 需要管理员权限（卸载与组策略操作）
-- 运行 exe 无需安装 .NET 运行时
+- Windows 10 或 Windows 11，64 位
+- 需要管理员权限
 
 ## 下载与使用
 
-1. 到 [Releases](https://github.com/uHaDawn/OneDriveCleaner/releases) 下载最新的 `OneDriveCleaner.exe`
-2. 双击运行，在 UAC 提示中点「是」
-3. 点击「一键卸载并禁用」，等待日志显示「清理完成」
+1. 从 Releases 下载 OneDriveCleaner.exe
+2. 双击运行，在 UAC 提示中选择允许
+3. 点击一键卸载并禁用按钮，等待日志显示清理完成
 
-首次打开时会在 exe 同目录自动创建 `onedrive-backup` 文件夹，用于存放备份的安装器与日志。
-
-> 卸载不会删除你已同步到本机的文件。Windows 大版本功能更新或 `sfc`/DISM 修复后，
-> 系统可能重新部署 `OneDriveSetup.exe`，届时再次运行本工具即可（可重复执行）。
+卸载不会删除已同步到本机的文件。如果系统更新后 OneDrive 重新出现，再次运行本工具即可。
 
 ## 从源码构建
 
-需要 [.NET SDK 10.0](https://dotnet.microsoft.com/download)：
+需要 .NET SDK 10.0。
 
 ```powershell
 git clone https://github.com/uHaDawn/OneDriveCleaner.git
 cd OneDriveCleaner
-dotnet build src/OneDriveCleaner/OneDriveCleaner.csproj -c Release
-
 dotnet publish src/OneDriveCleaner/OneDriveCleaner.csproj `
   -c Release -r win-x64 --self-contained true `
   -p:PublishSingleFile=true `
@@ -52,30 +41,28 @@ dotnet publish src/OneDriveCleaner/OneDriveCleaner.csproj `
   -o release
 ```
 
-发布产物为 `release/OneDriveCleaner.exe`。
+发布产物为 release/OneDriveCleaner.exe。
 
 ## 项目结构
 
 ```
 OneDriveCleaner/
-├── .github/workflows/build.yml   # GitHub Actions 构建
-├── docs/preview.png              # 界面截图
+├── .github/workflows/build.yml
+├── docs/preview.png
 ├── src/OneDriveCleaner/
-│   ├── OneDriveCleaner.csproj    # 项目文件（WPF-UI、单文件发布配置）
-│   ├── app.manifest              # 管理员权限清单
-│   ├── App.xaml(.cs)             # 应用入口、主题跟随、首次创建备份目录
-│   ├── MainWindow.xaml(.cs)      # 主界面与交互
-│   ├── Services/OneDriveService.cs  # 状态检测、清理、恢复逻辑
-│   └── icon.ico                  # 应用图标
+│   ├── OneDriveCleaner.csproj
+│   ├── app.manifest
+│   ├── App.xaml
+│   ├── App.xaml.cs
+│   ├── MainWindow.xaml
+│   ├── MainWindow.xaml.cs
+│   ├── Services/OneDriveService.cs
+│   └── icon.ico
+├── .gitignore
 ├── LICENSE
 └── README.md
 ```
 
-## 说明
-
-- 更纱黑体（Sarasa UI SC）为可选字体：未安装时自动回退到微软雅黑。
-- 备份与日志位置：`<exe 目录>/onedrive-backup`。
-
 ## 许可
 
-[MIT](LICENSE)
+MIT
