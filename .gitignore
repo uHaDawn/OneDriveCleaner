@@ -1,0 +1,17 @@
+# 构建产物
+bin/
+obj/
+publish/
+publish-app/
+release/
+
+# 用户与 IDE 配置
+*.user
+*.suo
+.vs/
+.vscode/
+.idea/
+
+# 运行时生成
+onedrive-backup/
+*.log
