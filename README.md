@@ -1,6 +1,6 @@
 ﻿# OneDrive 清理工具
 
-[![Build](https://github.com/HhhhhhhS/OneDriveCleaner/actions/workflows/build.yml/badge.svg)](https://github.com/HhhhhhhS/OneDriveCleaner/actions/workflows/build.yml)
+[![Build](https://github.com/uHaDawn/OneDriveCleaner/actions/workflows/build.yml/badge.svg)](https://github.com/uHaDawn/OneDriveCleaner/actions/workflows/build.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 基于 [WPF-UI](https://github.com/lepoco/wpfui)（WinUI 3 风格）的 OneDrive 卸载工具。
@@ -26,7 +26,7 @@
 
 ## 下载与使用
 
-1. 到 [Releases](https://github.com/HhhhhhhS/OneDriveCleaner/releases) 下载最新的 `OneDriveCleaner.exe`
+1. 到 [Releases](https://github.com/uHaDawn/OneDriveCleaner/releases) 下载最新的 `OneDriveCleaner.exe`
 2. 双击运行，在 UAC 提示中点「是」
 3. 点击「一键卸载并禁用」，等待日志显示「清理完成」
 
@@ -40,7 +40,7 @@
 需要 [.NET SDK 10.0](https://dotnet.microsoft.com/download)：
 
 ```powershell
-git clone https://github.com/HhhhhhhS/OneDriveCleaner.git
+git clone https://github.com/uHaDawn/OneDriveCleaner.git
 cd OneDriveCleaner
 dotnet build src/OneDriveCleaner/OneDriveCleaner.csproj -c Release
 
